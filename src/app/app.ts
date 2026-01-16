@@ -1,12 +1,20 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { ProductPage } from './product-page';
+import { ProductStore } from './product-store';
+import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [ProductPage, JsonPipe],
+  template: `
+    <div class="container">
+      <app-product-page />
+      <app-product-page />
+      <pre>{{ productsWithPrices() | json }}</pre>
+    </div>
+  `,
 })
 export class App {
-  protected readonly title = signal('demo');
+  productStore = inject(ProductStore);
+  productsWithPrices = this.productStore.productsWithPrices;
 }
